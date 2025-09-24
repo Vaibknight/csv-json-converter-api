@@ -1,13 +1,5 @@
 import fs from "fs";
 
-/**
- * Async generator that yields rows as string[] from a CSV file.
- * Handles:
- *  - commas inside quoted fields
- *  - double-quote escaping ("")
- *  - CRLF/LF newlines
- *  - very large files (streaming, no full-file read)
- */
 export async function* parseCsvFile(filePath, encoding = "utf8") {
   const stream = fs.createReadStream(filePath, { encoding });
   let inQuote = false;
@@ -59,6 +51,5 @@ export async function* parseCsvFile(filePath, encoding = "utf8") {
 }
 
 function splitRow(row) {
-  // split by our separator, then trim spaces around unquoted fields
   return row.split("\x1f").map((s) => s.trim());
 }

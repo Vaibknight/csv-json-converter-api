@@ -20,10 +20,6 @@ export async function initDb() {
   `);
 }
 
-/**
- * Insert a batch of rows (first_name, last_name, age, additional_info)
- * rows: Array<{ first_name, last_name, age, additional_info (object) }>
- */
 export async function insertBatch(rows) {
   if (!rows.length) return 0;
 

@@ -1,9 +1,4 @@
-/**
- * Convert a flat object with dotted keys to nested objects.
- * Example:
- *   { "name.firstName": "Rohit", "address.city": "Pune" }
- * → { name: { firstName: "Rohit" }, address: { city: "Pune" } }
- */
+// converting the flat objects to nested objects
 export function undot(flat) {
   const out = {};
   for (const [k, v] of Object.entries(flat)) {

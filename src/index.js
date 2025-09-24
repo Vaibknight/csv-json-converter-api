@@ -23,15 +23,7 @@ const BATCH_SIZE = Math.max(1, Number(process.env.BATCH_SIZE) || 1000);
 
 app.get("/health", (_req, res) => res.json({ ok: true }));
 
-/**
- * POST /import
- * Body: { path?: string }
- * - Reads CSV from body.path or env CSV_PATH
- * - Mandatory headers: name.firstName, name.lastName, age
- * - Maps mandatory fields to columns; rest to additional_info JSONB
- * - Streaming parse + batched inserts (handles 50k+ rows)
- * - After import, prints age distribution to console
- */
+// Importing Route
 app.post("/import", async (req, res) => {
   const inputPath = req.body?.path || DEFAULT_CSV_PATH;
   if (!inputPath)
@@ -58,6 +50,7 @@ app.post("/import", async (req, res) => {
   }
 });
 
+// For fetching records
 app.get("/records", async (req, res) => {
   try {
     const limit = Math.min(Number(req.query.limit) || 50, 500); // max 500 rows
